@@ -2,42 +2,105 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="icon" href="%PUBLIC_URL%/logo192.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#7c3aed" />
     <meta
       name="description"
-      content="Web site created using create-react-app"
+      content="Damilola Mary - Frontend Developer specializing in React, Flutter, and modern web technologies. View my portfolio and projects."
     />
+    <meta name="keywords" content="Frontend Developer, React Developer, Flutter Developer, Web Developer, JavaScript, HTML, CSS, Portfolio" />
+    <meta name="author" content="Olugbade Damilola Mary" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Damilola Mary - Frontend Developer Portfolio" />
+    <meta property="og:description" content="Frontend Developer specializing in React, Flutter, and modern web technologies. Based in Lagos, Nigeria." />
+    <meta property="og:url" content="https://your-portfolio-url.com" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Damilola Mary - Frontend Developer Portfolio" />
+    <meta property="twitter:description" content="Frontend Developer specializing in React, Flutter, and modern web technologies." />
+    
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
+    
+    <!-- Preconnect to external domains for better performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Optional: Add a professional font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <title>Damilola Mary - Frontend Developer Portfolio</title>
+    
+    <style>
+      /* Optional: Set the font family globally */
+      * {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+      }
+      
+      /* Loading spinner while app loads */
+      .loading {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f9fafb;
+      }
+      
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #e5e7eb;
+        border-top: 4px solid #7c3aed;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
+    <noscript>
+      <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+        <h2>JavaScript Required</h2>
+        <p>You need to enable JavaScript to view Damilola Mary's portfolio.</p>
+        <p>Please enable JavaScript in your browser settings and refresh this page.</p>
+      </div>
+    </noscript>
+    
+    <div id="root">
+      <!-- Loading spinner while React loads -->
+      <div class="loading">
+        <div class="spinner"></div>
+      </div>
+    </div>
+    
+    <!-- Schema.org structured data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Olugbade Damilola Mary",
+      "jobTitle": "Frontend Developer",
+      "url": "https://your-portfolio-url.com",
+      "sameAs": [
+        "https://github.com/marydami-ctrl",
+        "https://www.instagram.com/maryd_mizz"
+      ],
+      "knowsAbout": ["React", "JavaScript", "Flutter", "HTML", "CSS", "Frontend Development"],
+      "alumniOf": "Ekiti State University",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Lagos State",
+        "addressCountry": "Nigeria"
+      }
+    }
+    </script>
   </body>
 </html>
