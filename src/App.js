@@ -58,16 +58,16 @@ function App() {
       {/* Sections */}
       {/* Hero/Home Section */}
 {/* Hero/Home Section */}
-<section id="home" className="min-h-screen pt-20 px-4 flex items-center justify-center bg-gray-50">
+<section id="home" className=" scroll-mt-24 min-h-screen pt-20 px-4 flex items-center justify-center bg-gray-50">
   <div className="text-center max-w-4xl mx-auto">
     <h1 className="text-4xl md:text-6xl font-bold text-gray-800 mb-6">
       Hi, I'm <span className="text-purple-600">Damilola Mary</span>
     </h1>
     <p className="text-xl md:text-2xl text-gray-600 mb-4">
-      Frontend Developer
+      Junior Flutter Mobile Developer
     </p>
     <p className="text-lg text-gray-500 mb-8 leading-relaxed">
-      I create beautiful, responsive web applications using React, Flutter, and modern technologies
+      I build clean, responsive cross-platform mobile applications using Flutter and Dart, focusing on user interface implementation, API integration, and maintainable code.
     </p>
     
     <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -88,7 +88,7 @@ function App() {
 </section>
 
 {/* section about */}
-   <section id="about" className="min-h-screen px-4 py-20 bg-white">
+   <section id="about" className="scroll-mt-24 min-h-screen px-4 py-20 bg-white">
   <div className="max-w-6xl mx-auto">
     <div className="text-center mb-16">
       <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">About Me</h2>
@@ -112,19 +112,30 @@ function App() {
       
       {/* About Content */}
       <div className="space-y-6">
-        <h3 className="text-2xl font-bold text-gray-800">Frontend Developer & Tech Enthusiast</h3>
+        <h3 className="text-2xl font-bold text-gray-800">Frontend & Mobile Developer (Flutter, React)
+</h3>
         
         <p className="text-gray-600 leading-relaxed text-lg">
-          I'm a passionate frontend developer and proud graduate of <span className="text-purple-600 font-semibold">Ekiti State University</span>. 
-          I specialize in creating beautiful, responsive web applications that provide exceptional user experiences.
+          I am a Junior Flutter Mobile Developer and a graduate of{" "}
+          <span className="text-purple-600 font-semibold">
+            Ekiti State University
+          </span>
+          , with hands-on experience building cross-platform mobile applications
+          using Flutter and Dart.
         </p>
-        
+
         <p className="text-gray-600 leading-relaxed text-lg">
-          My expertise spans across <span className="text-purple-600 font-semibold">React</span> for web development and 
-          <span className="text-purple-600 font-semibold"> Flutter</span> for mobile applications. I'm passionate about 
-          clean code, modern design principles, and solving real-world problems through technology.
+          I focus on implementing responsive UI screens, integrating APIs, and
+          translating designs into functional mobile features. I have worked on
+          both personal and team-based projects and collaborated with developers
+          to deliver real-world applications. I also have a background in frontend
+          web development using{" "}
+          <span className="text-purple-600 font-semibold">
+            React, HTML, CSS, and JavaScript
+          </span>
+          .
         </p>
-        
+
         <div className="grid grid-cols-2 gap-6 pt-6">
           <div className="bg-gray-50 p-4 rounded-lg">
             <h4 className="font-semibold text-gray-800 mb-2">🎓 Education</h4>
@@ -138,7 +149,7 @@ function App() {
         
         <div className="pt-4">
          <a 
-  href="/documents/Olugbade Damilola it.pdf" 
+  href="/documents/Copy of damilola m olugbade.docx.pdf"
   download="Damilola_Mary_Resume.pdf"
   className="inline-block bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition-colors font-medium"
 >
@@ -150,7 +161,7 @@ function App() {
   </div>
 </section>
 
-      <section id="skills" className="min-h-screen px-4 py-20 bg-gray-50">
+      <section id="skills" className="scroll-mt-24 min-h-screen px-4 py-20 bg-gray-50">
   <div className="max-w-6xl mx-auto">
     <div className="text-center mb-16">
       <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Skills & Technologies</h2>
@@ -158,6 +169,18 @@ function App() {
     </div>
     
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+    {/* Flutter */}
+          <div className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex items-center mb-4">
+              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                <span className="text-2xl">📱</span>
+              </div>
+              <h3 className="text-xl font-semibold text-gray-800">Flutter</h3>
+            </div>
+            <p className="text-gray-600">Cross-platform mobile app development with Dart</p>
+          </div>
+
       {/* React */}
       <div className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
         <div className="flex items-center mb-4">
@@ -202,17 +225,6 @@ function App() {
         <p className="text-gray-600">Utility-first CSS framework for rapid UI development</p>
       </div>
 
-      {/* Flutter */}
-      <div className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-        <div className="flex items-center mb-4">
-          <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
-            <span className="text-2xl">📱</span>
-          </div>
-          <h3 className="text-xl font-semibold text-gray-800">Flutter</h3>
-        </div>
-        <p className="text-gray-600">Cross-platform mobile app development with Dart</p>
-      </div>
-
       {/* Git/GitHub */}
       <div className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
         <div className="flex items-center mb-4">
@@ -245,101 +257,172 @@ function App() {
             <p className="text-purple-600 font-semibold">E-Commerce Platform</p>
           </div>
         </div>
+
         <div className="p-6">
-          <h3 className="text-xl font-bold text-gray-800 mb-3">Cloth E-Commerce</h3>
+          <h3 className="text-xl font-bold text-gray-800 mb-3">
+            Cloth E-Commerce
+          </h3>
+
           <p className="text-gray-600 mb-4 leading-relaxed">
-            A modern e-commerce platform for clothing with responsive design and smooth user experience.
+            A responsive e-commerce web application for clothing, featuring product
+            listing and a clean user interface built with vanilla JavaScript.
           </p>
-          
+
           <div className="flex flex-wrap gap-2 mb-4">
-            <span className="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm">HTML</span>
-            <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">CSS</span>
-            <span className="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">JavaScript</span>
+            <span className="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm">
+              HTML
+            </span>
+            <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
+              CSS
+            </span>
+            <span className="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">
+              JavaScript
+            </span>
           </div>
-          
-          <a
-            href="https://marydami-ctrl.github.io/cloth/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center text-purple-600 hover:text-purple-700 font-medium"
-          >
-            View Live Demo
-            <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-          </a>
+
+          {/* Links */}
+          <div className="flex items-center gap-6">
+            {/* Live Demo */}
+            <a
+              href="https://marydami-ctrl.github.io/cloth/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center text-purple-600 hover:text-purple-700 font-medium"
+            >
+              View Live Demo
+              <svg
+                className="w-4 h-4 ml-2"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                />
+              </svg>
+            </a>
+
+            {/* Source Code */}
+            <a
+              href="https://github.com/marydami-ctrl/cloth-ecommerce"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center text-gray-600 hover:text-gray-800 font-medium"
+            >
+              View Source Code
+            </a>
+          </div>
         </div>
       </div>
 
-      {/* Project 2: Spleet Platform */}
-      <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2">
-        <div className="bg-gradient-to-br from-green-100 to-blue-200 h-48 flex items-center justify-center">
-          <div className="text-center">
-            <span className="text-4xl mb-2 block">🏢</span>
-            <p className="text-blue-600 font-semibold">Web Application</p>
-          </div>
-        </div>
-        <div className="p-6">
-          <h3 className="text-xl font-bold text-gray-800 mb-3">Spleet Platform</h3>
-          <p className="text-gray-600 mb-4 leading-relaxed">
-            A comprehensive web application with modern UI and robust functionality.
-          </p>
-          
-          <div className="flex flex-wrap gap-2 mb-4">
-            <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Vue</span>
-            <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Nuxt</span>
-            <span className="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">JavaScript</span>
-          </div>
-          
-          <a
-            href="https://spleet.onrender.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center text-purple-600 hover:text-purple-700 font-medium"
-          >
-            View Live Demo
-            <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-          </a>
-        </div>
-      </div>
 
-      {/* Project 3: Audiliano.ng */}
-      <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2">
-        <div className="bg-gradient-to-br from-pink-100 to-purple-200 h-48 flex items-center justify-center">
-          <div className="text-center">
-            <span className="text-4xl mb-2 block">🎵</span>
-            <p className="text-purple-600 font-semibold">Business Website</p>
-          </div>
-        </div>
-        <div className="p-6">
-          <h3 className="text-xl font-bold text-gray-800 mb-3">Audiliano.ng</h3>
-          <p className="text-gray-600 mb-4 leading-relaxed">
-            Professional website with clean design and optimized performance.
-          </p>
-          
-          <div className="flex flex-wrap gap-2 mb-4">
-            <span className="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm">HTML</span>
-            <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">CSS</span>
-            <span className="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">JavaScript</span>
-          </div>
-          
-          <a
-            href="https://marydami-ctrl.github.io/Audiliano.ng/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center text-purple-600 hover:text-purple-700 font-medium"
-          >
-            View Live Demo
-            <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-          </a>
-        </div>
-      </div>
+     {/* Project 3: Audiliano.ng */}
+     <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2">
+       <div className="bg-gradient-to-br from-pink-100 to-purple-200 h-48 flex items-center justify-center">
+         <div className="text-center">
+           <span className="text-4xl mb-2 block">🎵</span>
+           <p className="text-purple-600 font-semibold">Business Website</p>
+         </div>
+       </div>
+
+       <div className="p-6">
+         <h3 className="text-xl font-bold text-gray-800 mb-3">
+           Audiliano.ng
+         </h3>
+
+         <p className="text-gray-600 mb-4 leading-relaxed">
+           A responsive business website designed and built to showcase services,
+           with clean layout, optimized assets, and simple navigation.
+         </p>
+
+         <div className="flex flex-wrap gap-2 mb-4">
+           <span className="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm">
+             HTML
+           </span>
+           <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
+             CSS
+           </span>
+           <span className="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">
+             JavaScript
+           </span>
+         </div>
+
+         <div className="flex items-center gap-6">
+           {/* Live Demo */}
+           <a
+             href="https://marydami-ctrl.github.io/Audiliano.ng/"
+             target="_blank"
+             rel="noopener noreferrer"
+             className="inline-flex items-center text-purple-600 hover:text-purple-700 font-medium"
+           >
+             View Live Demo
+             <svg
+               className="w-4 h-4 ml-2"
+               fill="none"
+               stroke="currentColor"
+               viewBox="0 0 24 24"
+             >
+               <path
+                 strokeLinecap="round"
+                 strokeLinejoin="round"
+                 strokeWidth={2}
+                 d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+               />
+             </svg>
+           </a>
+
+           {/* Source Code */}
+           <a
+             href="https://github.com/marydami-ctrl/Audiliano.ng"
+             target="_blank"
+             rel="noopener noreferrer"
+             className="inline-flex items-center text-gray-600 hover:text-gray-800 font-medium"
+           >
+             View Source Code
+           </a>
+         </div>
+       </div>
+     </div>
+
+{/* Project 4: PharmaCart Lite (Flutter) */}
+<div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2">
+  <div className="bg-gradient-to-br from-teal-100 to-green-200 h-48 flex items-center justify-center">
+    <div className="text-center">
+      <span className="text-4xl mb-2 block">💊</span>
+      <p className="text-green-700 font-semibold">Flutter Mobile App</p>
     </div>
   </div>
+
+  <div className="p-6">
+    <h3 className="text-xl font-bold text-gray-800 mb-3">
+      PharmaCart Lite
+    </h3>
+
+    <p className="text-gray-600 mb-4 leading-relaxed">
+      A Flutter-based mobile application for pharmaceutical product browsing
+      and cart management. Currently under development, focusing on UI
+      implementation and local data handling.
+    </p>
+
+    <div className="flex flex-wrap gap-2 mb-4">
+      <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
+        Flutter
+      </span>
+      <span className="bg-cyan-100 text-cyan-800 px-3 py-1 rounded-full text-sm">
+        Dart
+      </span>
+    </div>
+
+    <div className="flex items-center gap-6">
+      <span className="text-sm text-gray-500 italic">
+        In Progress — Code coming soon
+      </span>
+    </div>
+  </div>
+</div>
 </section>
 
 
@@ -412,12 +495,12 @@ function App() {
       <span className="text-sm font-bold">GH</span>
     </a>
     <a 
-      href="https://www.instagram.com/maryd_mizz?igsh=dWVmbGNibTFnYnZt" 
+      href="https://www.linkedin.com/in/damilola-olugbade-772505227/"
       target="_blank"
       rel="noopener noreferrer"
       className="w-10 h-10 bg-purple-600 text-white rounded-lg flex items-center justify-center hover:bg-purple-700 transition-colors"
     >
-      <span className="text-sm font-bold">IG</span>
+      <span className="text-sm font-bold">LD</span>
     </a>
   </div>
 </div>
