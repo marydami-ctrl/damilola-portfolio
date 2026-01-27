@@ -149,7 +149,7 @@ function App() {
         
         <div className="pt-4">
          <a 
-  href="/documents/Copy of damilola m olugbade.docx.pdf"
+  href="/documents/Damilola_Mary_Resume.pdf"
   download="Damilola_Mary_Resume.pdf"
   className="inline-block bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition-colors font-medium"
 >
