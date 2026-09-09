@@ -1,590 +1,75 @@
 import React, { useState } from 'react';
 
+const experiences = [
+  {
+    company: 'Radius', role: 'Mobile Developer (Flutter Intern)', period: 'March 2026 – July 2026', context: 'Placed via TheTechSpace Ltd · Fintech mobile app',
+    highlights: [
+      'Delivered dark-mode theming across onboarding, authentication, dashboard, wallets, profile, homepage, and community modules ahead of release.',
+      'Built production UI for customizable home-screen quick actions and implemented transaction search, filtering, and a bank-transfer delivery method.',
+      'Designed a Global Scholarships & Opportunities board with category filters, refined transfer flows, and resolved null-safety, deep-link, validation, and integration bugs.',
+    ],
+  },
+  {
+    company: 'RevoltTrans Company', role: 'Junior Frontend Mobile Engineer (Flutter)', period: 'August 2025 – January 2026',
+    highlights: [
+      'Built and maintained cross-platform mobile features in Flutter from provided designs.',
+      'Integrated REST APIs for dynamic data, supported navigation and authentication flows, and debugged Android UI and performance issues.',
+    ],
+  },
+];
+
+const skills = [
+  ['📱', 'Flutter & Dart', 'Cross-platform mobile development, navigation, theming, and UI implementation.', 'bg-blue-100'],
+  ['🔌', 'REST APIs', 'JSON integration and dynamic data display for mobile applications.', 'bg-violet-100'],
+  ['🧭', 'Mobile UX', 'Responsive screens, authentication flows, state management, and local storage.', 'bg-pink-100'],
+  ['⚛️', 'React', 'Foundational experience building interactive web interfaces.', 'bg-cyan-100'],
+  ['🎨', 'HTML, CSS & JavaScript', 'Semantic, responsive front-end development.', 'bg-orange-100'],
+  ['🐙', 'Git & GitHub', 'Version control and collaborative delivery in sprint-based teams.', 'bg-gray-100'],
+];
+
+const projects = [
+  { icon: '💊', label: 'Flutter Mobile App', title: 'PharmaCart Lite', tone: 'from-teal-100 to-green-200', labelTone: 'text-green-700', description: 'A Flutter mobile app for pharmaceutical product ordering, with product listing, cart management, image upload, and clean local-data architecture.', tags: ['Flutter', 'Dart'], source: 'https://github.com/marydami-ctrl/pharmacart-flutter' },
+  { icon: '🛍️', label: 'E-Commerce Platform', title: 'Cloth E-Commerce', tone: 'from-purple-100 to-purple-200', labelTone: 'text-purple-600', description: 'A responsive clothing e-commerce web application featuring product listings and a clean, user-focused interface.', tags: ['HTML', 'CSS', 'JavaScript'], live: 'https://marydami-ctrl.github.io/cloth/', source: 'https://github.com/marydami-ctrl/cloth-ecommerce' },
+  { icon: '🎵', label: 'Business Website', title: 'Audiliano.ng', tone: 'from-pink-100 to-purple-200', labelTone: 'text-purple-600', description: 'A responsive business website built to showcase services with an optimized layout and straightforward navigation.', tags: ['HTML', 'CSS', 'JavaScript'], live: 'https://marydami-ctrl.github.io/Audiliano.ng/', source: 'https://github.com/marydami-ctrl/Audiliano.ng' },
+];
+
+function SectionHeading({ title, subtitle }) {
+  return <div className="mb-12 text-center"><h2 className="mb-3 text-3xl font-bold md:text-4xl">{title}</h2><p className="text-lg text-gray-600">{subtitle}</p></div>;
+}
+
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
   const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-    setIsMenuOpen(false); // Close mobile menu after clicking
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+    setIsMenuOpen(false);
   };
+  const navItems = ['Home', 'About', 'Skills', 'Experience', 'Projects', 'Contact'];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Navigation */}
-      <nav className="bg-white shadow-sm fixed w-full top-0 z-50">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="flex justify-between items-center py-4">
-            <div className="text-xl font-bold text-gray-800">
-              Damilola Mary
-            </div>
-            
-            {/* Desktop Menu */}
-            <div className="hidden md:flex space-x-8">
-              <button onClick={() => scrollToSection('home')} className="text-gray-600 hover:text-purple-600">Home</button>
-              <button onClick={() => scrollToSection('about')} className="text-gray-600 hover:text-purple-600">About</button>
-              <button onClick={() => scrollToSection('skills')} className="text-gray-600 hover:text-purple-600">Skills</button>
-              <button onClick={() => scrollToSection('projects')} className="text-gray-600 hover:text-purple-600">Projects</button>
-              <button onClick={() => scrollToSection('contact')} className="text-gray-600 hover:text-purple-600">Contact</button>
-            </div>
-
-            {/* Mobile Menu Button */}
-            <button 
-              className="md:hidden"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
-                      d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
-              </svg>
-            </button>
+    <div className="min-h-screen bg-gray-50 text-gray-800">
+      <nav className="fixed top-0 z-50 w-full bg-white shadow-sm">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="flex items-center justify-between py-4">
+            <button onClick={() => scrollToSection('home')} className="text-xl font-bold" aria-label="Go to home">Damilola Mary</button>
+            <div className="hidden items-center gap-6 md:flex">{navItems.map((item) => <button key={item} onClick={() => scrollToSection(item.toLowerCase())} className="text-gray-600 transition-colors hover:text-purple-600">{item}</button>)}</div>
+            <button className="md:hidden" onClick={() => setIsMenuOpen((open) => !open)} aria-expanded={isMenuOpen} aria-controls="mobile-menu" aria-label="Toggle navigation menu"><span className="text-2xl">{isMenuOpen ? '×' : '☰'}</span></button>
           </div>
-
-          {/* Mobile Menu */}
-          {isMenuOpen && (
-            <div className="md:hidden pb-4">
-              <button onClick={() => scrollToSection('home')} className="block w-full text-left py-2 text-gray-600 hover:text-purple-600">Home</button>
-              <button onClick={() => scrollToSection('about')} className="block w-full text-left py-2 text-gray-600 hover:text-purple-600">About</button>
-              <button onClick={() => scrollToSection('skills')} className="block w-full text-left py-2 text-gray-600 hover:text-purple-600">Skills</button>
-              <button onClick={() => scrollToSection('projects')} className="block w-full text-left py-2 text-gray-600 hover:text-purple-600">Projects</button>
-              <button onClick={() => scrollToSection('contact')} className="block w-full text-left py-2 text-gray-600 hover:text-purple-600">Contact</button>
-            </div>
-          )}
+          {isMenuOpen && <div id="mobile-menu" className="border-t pb-3 md:hidden">{navItems.map((item) => <button key={item} onClick={() => scrollToSection(item.toLowerCase())} className="block w-full py-2 text-left text-gray-600 hover:text-purple-600">{item}</button>)}</div>}
         </div>
       </nav>
+      <main>
+        <section id="home" className="flex min-h-screen scroll-mt-24 items-center justify-center px-4 pt-20"><div className="mx-auto max-w-4xl text-center"><p className="mb-4 font-medium text-purple-600">Mobile Developer · Flutter</p><h1 className="mb-6 text-4xl font-bold md:text-6xl">Hi, I&apos;m <span className="text-purple-600">Damilola Mary</span></h1><p className="mb-8 text-lg leading-relaxed text-gray-600 md:text-xl">I build polished, reliable cross-platform mobile applications with Flutter and Dart—from thoughtful interfaces to API-powered production features.</p><div className="flex flex-col justify-center gap-4 sm:flex-row"><button onClick={() => scrollToSection('experience')} className="rounded-lg bg-purple-600 px-8 py-3 font-medium text-white transition-colors hover:bg-purple-700">View Experience</button><button onClick={() => scrollToSection('contact')} className="rounded-lg border-2 border-purple-600 px-8 py-3 font-medium text-purple-600 transition-colors hover:bg-purple-600 hover:text-white">Get In Touch</button></div></div></section>
 
-      {/* Sections */}
-      {/* Hero/Home Section */}
-{/* Hero/Home Section */}
-<section id="home" className=" scroll-mt-24 min-h-screen pt-20 px-4 flex items-center justify-center bg-gray-50">
-  <div className="text-center max-w-4xl mx-auto">
-    <h1 className="text-4xl md:text-6xl font-bold text-gray-800 mb-6">
-      Hi, I'm <span className="text-purple-600">Damilola Mary</span>
-    </h1>
-    <p className="text-xl md:text-2xl text-gray-600 mb-4">
-      Junior Flutter Mobile Developer
-    </p>
-    <p className="text-lg text-gray-500 mb-8 leading-relaxed">
-      I build clean, responsive cross-platform mobile applications using Flutter and Dart, focusing on user interface implementation, API integration, and maintainable code.
-    </p>
-    
-    <div className="flex flex-col sm:flex-row gap-4 justify-center">
-      <button 
-        onClick={() => scrollToSection('projects')}
-        className="bg-purple-600 text-white px-8 py-3 rounded-lg hover:bg-purple-700 transition-colors"
-      >
-        View My Work
-      </button>
-      <button 
-        onClick={() => scrollToSection('contact')}
-        className="border-2 border-purple-600 text-purple-600 px-8 py-3 rounded-lg hover:bg-purple-600 hover:text-white transition-colors"
-      >
-        Get In Touch
-      </button>
-    </div>
-  </div>
-</section>
+        <section id="about" className="scroll-mt-24 bg-white px-4 py-20"><div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2"><div className="relative mx-auto"><img src="/images/profile-photo.jpg" alt="Damilola Mary" className="h-72 w-72 rounded-2xl object-cover shadow-lg md:h-80 md:w-80" /><div className="absolute -bottom-4 -right-4 h-24 w-24 rounded-full bg-purple-600 opacity-10" /></div><div><p className="mb-2 font-medium text-purple-600">About me</p><h2 className="mb-5 text-3xl font-bold md:text-4xl">Building useful mobile experiences</h2><p className="mb-4 text-lg leading-relaxed text-gray-600">I&apos;m a Flutter Mobile Developer and Computer Engineering graduate from Ekiti State University. I have hands-on experience shipping features for a live fintech product and collaborating in fast-moving, sprint-based teams.</p><p className="mb-7 text-lg leading-relaxed text-gray-600">My strengths include implementing responsive UI, dark-mode migration, REST API integration, debugging, and taking assigned features from design through delivery.</p><div className="grid grid-cols-2 gap-4"><div className="rounded-lg bg-gray-50 p-4"><h3 className="mb-1 font-semibold">Education</h3><p className="text-sm text-gray-600">B.Eng. Computer Engineering</p></div><div className="rounded-lg bg-gray-50 p-4"><h3 className="mb-1 font-semibold">Based in</h3><p className="text-sm text-gray-600">Lagos, Nigeria</p></div></div><a href="/documents/Damilola_Olugbade_Resume.docx" download className="mt-7 inline-block rounded-lg bg-purple-600 px-6 py-3 font-medium text-white hover:bg-purple-700">Download Resume</a></div></div></section>
 
-{/* section about */}
-   <section id="about" className="scroll-mt-24 min-h-screen px-4 py-20 bg-white">
-  <div className="max-w-6xl mx-auto">
-    <div className="text-center mb-16">
-      <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">About Me</h2>
-      <p className="text-xl text-gray-600">Get to know more about my journey</p>
-    </div>
-    
-    <div className="grid lg:grid-cols-2 gap-16 items-center">
-      {/* Photo Section */}
-      <div className="flex justify-center">
-        <div className="relative">
-          <div className="w-80 h-80 rounded-2xl shadow-lg overflow-hidden">
-  <img 
-    src="/images/profile-photo.jpg" 
-    alt="Damilola Mary" 
-    className="w-full h-full object-cover"
-  />
-</div>
-          <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-purple-600 rounded-full opacity-10"></div>
-        </div>
-      </div>
-      
-      {/* About Content */}
-      <div className="space-y-6">
-        <h3 className="text-2xl font-bold text-gray-800">Frontend & Mobile Developer (Flutter, React)
-</h3>
-        
-        <p className="text-gray-600 leading-relaxed text-lg">
-          I am a Junior Flutter Mobile Developer and a graduate of{" "}
-          <span className="text-purple-600 font-semibold">
-            Ekiti State University
-          </span>
-          , with hands-on experience building cross-platform mobile applications
-          using Flutter and Dart.
-        </p>
+        <section id="skills" className="scroll-mt-24 px-4 py-20"><div className="mx-auto max-w-6xl"><SectionHeading title="Skills & Technologies" subtitle="Tools I use to build and support mobile products" /><div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{skills.map(([icon, title, description, color]) => <div key={title} className="rounded-lg bg-white p-6 shadow-sm transition-shadow hover:shadow-md"><div className="mb-4 flex items-center gap-4"><div className={`flex h-12 w-12 items-center justify-center rounded-lg text-2xl ${color}`}>{icon}</div><h3 className="text-xl font-semibold">{title}</h3></div><p className="text-gray-600">{description}</p></div>)}</div></div></section>
 
-        <p className="text-gray-600 leading-relaxed text-lg">
-          I focus on implementing responsive UI screens, integrating APIs, and
-          translating designs into functional mobile features. I have worked on
-          both personal and team-based projects and collaborated with developers
-          to deliver real-world applications. I also have a background in frontend
-          web development using{" "}
-          <span className="text-purple-600 font-semibold">
-            React, HTML, CSS, and JavaScript
-          </span>
-          .
-        </p>
+        <section id="experience" className="scroll-mt-24 bg-white px-4 py-20"><div className="mx-auto max-w-4xl"><SectionHeading title="Experience" subtitle="Selected professional mobile-development work" /><div className="space-y-8">{experiences.map((experience) => <article key={experience.company} className="rounded-xl border border-gray-200 p-6 shadow-sm md:p-8"><div className="mb-5 flex flex-col justify-between gap-2 md:flex-row"><div><h3 className="text-xl font-bold">{experience.role}</h3><p className="font-medium text-purple-600">{experience.company}</p>{experience.context && <p className="mt-1 text-sm text-gray-500">{experience.context}</p>}</div><p className="shrink-0 font-medium text-gray-600">{experience.period}</p></div><ul className="space-y-3 text-gray-600">{experience.highlights.map((highlight) => <li key={highlight} className="flex gap-3"><span className="mt-1 text-purple-600">•</span><span>{highlight}</span></li>)}</ul></article>)}</div></div></section>
 
-        <div className="grid grid-cols-2 gap-6 pt-6">
-          <div className="bg-gray-50 p-4 rounded-lg">
-            <h4 className="font-semibold text-gray-800 mb-2">🎓 Education</h4>
-            <p className="text-gray-600">Ekiti State University</p>
-          </div>
-          <div className="bg-gray-50 p-4 rounded-lg">
-            <h4 className="font-semibold text-gray-800 mb-2">💡 Focus</h4>
-            <p className="text-gray-600">Frontend & Mobile Development</p>
-          </div>
-        </div>
-        
-        <div className="pt-4">
-         <a 
-  href="/documents/Damilola_Mary_Resume.pdf"
-  download="Damilola_Mary_Resume.pdf"
-  className="inline-block bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition-colors font-medium"
->
-  Download Resume
-</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+        <section id="projects" className="scroll-mt-24 px-4 py-20"><div className="mx-auto max-w-6xl"><SectionHeading title="Featured Projects" subtitle="A selection of mobile and web work" /><div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">{projects.map((project) => <article key={project.title} className="overflow-hidden rounded-lg border border-gray-200 bg-white transition-all hover:-translate-y-1 hover:shadow-lg"><div className={`flex h-40 items-center justify-center bg-gradient-to-br ${project.tone}`}><div className="text-center"><span className="mb-2 block text-4xl">{project.icon}</span><p className={`font-semibold ${project.labelTone}`}>{project.label}</p></div></div><div className="p-6"><h3 className="mb-3 text-xl font-bold">{project.title}</h3><p className="mb-4 leading-relaxed text-gray-600">{project.description}</p><div className="mb-5 flex flex-wrap gap-2">{project.tags.map((tag) => <span key={tag} className="rounded-full bg-purple-100 px-3 py-1 text-sm text-purple-800">{tag}</span>)}</div><div className="flex flex-wrap gap-x-5 gap-y-2">{project.live && <a href={project.live} target="_blank" rel="noopener noreferrer" className="font-medium text-purple-600 hover:text-purple-700">Live Demo ↗</a>}{project.source && <a href={project.source} target="_blank" rel="noopener noreferrer" className="font-medium text-gray-600 hover:text-gray-800">Source Code</a>}</div></div></article>)}</div></div></section>
 
-      <section id="skills" className="scroll-mt-24 min-h-screen px-4 py-20 bg-gray-50">
-  <div className="max-w-6xl mx-auto">
-    <div className="text-center mb-16">
-      <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Skills & Technologies</h2>
-      <p className="text-xl text-gray-600">Technologies I work with to build amazing applications</p>
-    </div>
-    
-    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-    {/* Flutter */}
-          <div className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-            <div className="flex items-center mb-4">
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
-                <span className="text-2xl">📱</span>
-              </div>
-              <h3 className="text-xl font-semibold text-gray-800">Flutter</h3>
-            </div>
-            <p className="text-gray-600">Cross-platform mobile app development with Dart</p>
-          </div>
-
-      {/* React */}
-      <div className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-        <div className="flex items-center mb-4">
-          <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
-            <span className="text-2xl">⚛️</span>
-          </div>
-          <h3 className="text-xl font-semibold text-gray-800">React</h3>
-        </div>
-        <p className="text-gray-600">Building interactive user interfaces with modern React features</p>
-      </div>
-
-      {/* JavaScript */}
-      <div className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-        <div className="flex items-center mb-4">
-          <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
-            <span className="text-2xl">🟨</span>
-          </div>
-          <h3 className="text-xl font-semibold text-gray-800">JavaScript</h3>
-        </div>
-        <p className="text-gray-600">ES6+ features, async programming, and modern JavaScript</p>
-      </div>
-
-      {/* HTML/CSS */}
-      <div className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-        <div className="flex items-center mb-4">
-          <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mr-4">
-            <span className="text-2xl">🎨</span>
-          </div>
-          <h3 className="text-xl font-semibold text-gray-800">HTML/CSS</h3>
-        </div>
-        <p className="text-gray-600">Semantic HTML and modern CSS with Flexbox & Grid</p>
-      </div>
-
-      {/* Tailwind CSS */}
-      <div className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-        <div className="flex items-center mb-4">
-          <div className="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center mr-4">
-            <span className="text-2xl">💨</span>
-          </div>
-          <h3 className="text-xl font-semibold text-gray-800">Tailwind CSS</h3>
-        </div>
-        <p className="text-gray-600">Utility-first CSS framework for rapid UI development</p>
-      </div>
-
-      {/* Git/GitHub */}
-      <div className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-        <div className="flex items-center mb-4">
-          <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mr-4">
-            <span className="text-2xl">🐙</span>
-          </div>
-          <h3 className="text-xl font-semibold text-gray-800">Git/GitHub</h3>
-        </div>
-        <p className="text-gray-600">Version control and collaborative development</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-     {/* Projects Section */}
-<section id="projects" className="min-h-screen px-4 py-20 bg-white">
-  <div className="max-w-6xl mx-auto">
-    <div className="text-center mb-16">
-      <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Featured Projects</h2>
-      <p className="text-xl text-gray-600">Some of my recent work and accomplishments</p>
-    </div>
-    
-    <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
-      
-      {/* Project 1: Cloth E-Commerce */}
-      <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2">
-        <div className="bg-gradient-to-br from-purple-100 to-purple-200 h-48 flex items-center justify-center">
-          <div className="text-center">
-            <span className="text-4xl mb-2 block">🛍️</span>
-            <p className="text-purple-600 font-semibold">E-Commerce Platform</p>
-          </div>
-        </div>
-
-        <div className="p-6">
-          <h3 className="text-xl font-bold text-gray-800 mb-3">
-            Cloth E-Commerce
-          </h3>
-
-          <p className="text-gray-600 mb-4 leading-relaxed">
-            A responsive e-commerce web application for clothing, featuring product
-            listing and a clean user interface built with vanilla JavaScript.
-          </p>
-
-          <div className="flex flex-wrap gap-2 mb-4">
-            <span className="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm">
-              HTML
-            </span>
-            <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
-              CSS
-            </span>
-            <span className="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">
-              JavaScript
-            </span>
-          </div>
-
-          {/* Links */}
-          <div className="flex items-center gap-6">
-            {/* Live Demo */}
-            <a
-              href="https://marydami-ctrl.github.io/cloth/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center text-purple-600 hover:text-purple-700 font-medium"
-            >
-              View Live Demo
-              <svg
-                className="w-4 h-4 ml-2"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                />
-              </svg>
-            </a>
-
-            {/* Source Code */}
-            <a
-              href="https://github.com/marydami-ctrl/cloth-ecommerce"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center text-gray-600 hover:text-gray-800 font-medium"
-            >
-              View Source Code
-            </a>
-          </div>
-        </div>
-      </div>
-
-
-     {/* Project 3: Audiliano.ng */}
-     <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2">
-       <div className="bg-gradient-to-br from-pink-100 to-purple-200 h-48 flex items-center justify-center">
-         <div className="text-center">
-           <span className="text-4xl mb-2 block">🎵</span>
-           <p className="text-purple-600 font-semibold">Business Website</p>
-         </div>
-       </div>
-
-       <div className="p-6">
-         <h3 className="text-xl font-bold text-gray-800 mb-3">
-           Audiliano.ng
-         </h3>
-
-         <p className="text-gray-600 mb-4 leading-relaxed">
-           A responsive business website designed and built to showcase services,
-           with clean layout, optimized assets, and simple navigation.
-         </p>
-
-         <div className="flex flex-wrap gap-2 mb-4">
-           <span className="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm">
-             HTML
-           </span>
-           <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
-             CSS
-           </span>
-           <span className="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">
-             JavaScript
-           </span>
-         </div>
-
-         <div className="flex items-center gap-6">
-           {/* Live Demo */}
-           <a
-             href="https://marydami-ctrl.github.io/Audiliano.ng/"
-             target="_blank"
-             rel="noopener noreferrer"
-             className="inline-flex items-center text-purple-600 hover:text-purple-700 font-medium"
-           >
-             View Live Demo
-             <svg
-               className="w-4 h-4 ml-2"
-               fill="none"
-               stroke="currentColor"
-               viewBox="0 0 24 24"
-             >
-               <path
-                 strokeLinecap="round"
-                 strokeLinejoin="round"
-                 strokeWidth={2}
-                 d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-               />
-             </svg>
-           </a>
-
-           {/* Source Code */}
-           <a
-             href="https://github.com/marydami-ctrl/Audiliano.ng"
-             target="_blank"
-             rel="noopener noreferrer"
-             className="inline-flex items-center text-gray-600 hover:text-gray-800 font-medium"
-           >
-             View Source Code
-           </a>
-         </div>
-       </div>
-     </div>
-
-{/* Project 4: PharmaCart Lite (Flutter) */}
-<div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2">
-  <div className="bg-gradient-to-br from-teal-100 to-green-200 h-48 flex items-center justify-center">
-    <div className="text-center">
-      <span className="text-4xl mb-2 block">💊</span>
-      <p className="text-green-700 font-semibold">Flutter Mobile App</p>
-    </div>
-  </div>
-
-  <div className="p-6">
-    <h3 className="text-xl font-bold text-gray-800 mb-3">
-      PharmaCart Lite
-    </h3>
-
-    <p className="text-gray-600 mb-4 leading-relaxed">
-      A Flutter-based mobile application for pharmaceutical product browsing
-      and cart management. Currently under development, focusing on UI
-      implementation and local data handling.
-    </p>
-
-    <div className="flex flex-wrap gap-2 mb-4">
-      <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
-        Flutter
-      </span>
-      <span className="bg-cyan-100 text-cyan-800 px-3 py-1 rounded-full text-sm">
-        Dart
-      </span>
-    </div>
-
-    <div className="flex items-center gap-6">
-      <span className="text-sm text-gray-500 italic">
-        In Progress — Code coming soon
-      </span>
-    </div>
-  </div>
-</div>
-</div>
-  </div>
-</section>
-
-
-     <section id="contact" className="min-h-screen px-4 py-20 bg-gray-50">
-  <div className="max-w-6xl mx-auto">
-    <div className="text-center mb-16">
-      <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Get In Touch</h2>
-      <p className="text-xl text-gray-600">Let's discuss your next project or opportunity</p>
-    </div>
-    
-    <div className="grid lg:grid-cols-2 gap-12">
-      {/* Contact Information */}
-      <div className="space-y-8">
-        <div>
-          <h3 className="text-2xl font-bold text-gray-800 mb-6">Contact Information</h3>
-          
-          <div className="space-y-6">
-            {/* Email */}
-            <div className="flex items-center">
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
-                <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <div>
-                <p className="font-semibold text-gray-800">Email</p>
-                <p className="text-gray-600">damilolam.olugbade@gmail.com</p>
-              </div>
-            </div>
-
-            {/* Location */}
-            <div className="flex items-center">
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
-                <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
-              <div>
-                <p className="font-semibold text-gray-800">Lagos State</p>
-                <p className="text-gray-600">Nigeria</p>
-              </div>
-            </div>
-
-            {/* Phone */}
-            <div className="flex items-center">
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
-                <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-              </div>
-              <div>
-                <p className="font-semibold text-gray-800">Phone</p>
-                <p className="text-gray-600">+234 706 207 2096</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-       {/* Social Links */}
-<div className="pt-6">
-  <h4 className="text-lg font-semibold text-gray-800 mb-4">Follow Me</h4>
-  <div className="flex space-x-4">
-    <a 
-      href="https://github.com/marydami-ctrl" 
-      target="_blank"
-      rel="noopener noreferrer"
-      className="w-10 h-10 bg-purple-600 text-white rounded-lg flex items-center justify-center hover:bg-purple-700 transition-colors"
-    >
-      <span className="text-sm font-bold">GH</span>
-    </a>
-    <a 
-      href="https://www.linkedin.com/in/damilola-olugbade-772505227/"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="w-10 h-10 bg-purple-600 text-white rounded-lg flex items-center justify-center hover:bg-purple-700 transition-colors"
-    >
-      <span className="text-sm font-bold">LD</span>
-    </a>
-  </div>
-</div>
-      </div>
-
-     {/* Contact Form */}
-<div className="bg-white p-8 rounded-lg shadow-sm">
-  <form 
-    action="https://formspree.io/f/xwpndaar" 
-    method="POST"
-    className="space-y-6"
-  >
-    {/* Hidden fields for better email formatting */}
-    <input type="hidden" name="_subject" value="New Contact from Portfolio" />
-    <input type="hidden" name="_template" value="table" />
-    
-    <div>
-      <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-        Your Name
-      </label>
-      <input
-        type="text"
-        id="name"
-        name="name"
-        required
-        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent"
-        placeholder="Enter your name"
-      />
-    </div>
-
-    <div>
-      <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-        Your Email
-      </label>
-      <input
-        type="email"
-        id="email"
-        name="email"
-        required
-        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent"
-        placeholder="Enter your email"
-      />
-    </div>
-
-    <div>
-      <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
-        Subject
-      </label>
-      <input
-        type="text"
-        id="subject"
-        name="subject"
-        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent"
-        placeholder="What's this about?"
-      />
-    </div>
-
-    <div>
-      <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-        Message
-      </label>
-      <textarea
-        id="message"
-        name="message"
-        rows="5"
-        required
-        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent"
-        placeholder="Tell me about your project or opportunity..."
-      />
-    </div>
-
-    <button
-      type="submit"
-      className="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition-colors font-medium"
-    >
-      Send Message
-    </button>
-  </form>
-</div>
-    </div>
-  </div>
-</section>
+        <section id="contact" className="scroll-mt-24 bg-white px-4 py-20"><div className="mx-auto max-w-6xl"><SectionHeading title="Get In Touch" subtitle="Let&apos;s discuss your next mobile project or opportunity" /><div className="grid gap-12 lg:grid-cols-2"><div className="space-y-5"><h3 className="text-2xl font-bold">Contact Information</h3><p className="text-gray-600">I&apos;m open to Flutter and mobile-development opportunities.</p><a className="block text-lg text-purple-600 hover:underline" href="mailto:damilolam.olugbade@gmail.com">damilolam.olugbade@gmail.com</a><p className="text-gray-600">Lagos, Nigeria · +234 706 207 2096</p><div className="flex gap-5"><a href="https://github.com/marydami-ctrl" target="_blank" rel="noopener noreferrer" className="font-medium text-purple-600 hover:underline">GitHub</a><a href="https://www.linkedin.com/in/damilola-olugbade-772505227/" target="_blank" rel="noopener noreferrer" className="font-medium text-purple-600 hover:underline">LinkedIn</a></div></div><form action="https://formspree.io/f/xwpndaar" method="POST" className="space-y-5 rounded-lg bg-gray-50 p-6"><input type="hidden" name="_subject" value="New Contact from Portfolio" /><label className="block text-sm font-medium">Your Name<input required name="name" type="text" className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3" placeholder="Enter your name" /></label><label className="block text-sm font-medium">Your Email<input required name="email" type="email" className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3" placeholder="Enter your email" /></label><label className="block text-sm font-medium">Message<textarea required name="message" rows="5" className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3" placeholder="Tell me about your project or opportunity..." /></label><button type="submit" className="w-full rounded-lg bg-purple-600 py-3 font-medium text-white hover:bg-purple-700">Send Message</button></form></div></div></section>
+      </main>
     </div>
   );
 }
